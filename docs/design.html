@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUI Design System</title>
+<style>
+  :root, [data-theme="light"] {
+    --color-surface: #FDFDFD;
+    --color-content: #000000;
+    --color-ui: #AAAAAA;
+    --color-border: #AAAAAA;
+    --color-accent: #C05C2E;
+  }
+  [data-theme="dark"] {
+    --color-surface: #000000;
+    --color-content: #AAAAAA;
+    --color-ui: #444455;
+    --color-border: #444455;
+  }
+
+  :root {
+    /* typography */
+    --font-sans: -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+
+    --type-body-size: 1rem;      --type-body-weight: 400; --type-body-leading: 140%; --type-body-tracking: 0em;
+    --type-h1-size: 2rem;        --type-h1-weight: 200;   --type-h1-leading: 110%;   --type-h1-tracking: 0em;
+    --type-h2-size: 1.66rem;     --type-h2-weight: 250;   --type-h2-leading: 110%;   --type-h2-tracking: 0.01em;
+    --type-h3-size: 1.33rem;     --type-h3-weight: 300;   --type-h3-leading: 115%;   --type-h3-tracking: 0.005em;
+    --type-h4-size: 1rem;        --type-h4-weight: 400;   --type-h4-leading: 140%;   --type-h4-tracking: 0.05em;
+    --type-h5-size: 0.66rem;     --type-h5-weight: 550;   --type-h5-leading: 120%;   --type-h5-tracking: 0.15em;
+    --type-h6-size: 0.66rem;     --type-h6-weight: 350;   --type-h6-leading: 120%;   --type-h6-tracking: 0.15em;
+    --type-display-size: 2rem;   --type-display-weight: 220; --type-display-leading: 100%; --type-display-tracking: 0em;
+    --type-small-size: 0.875rem; --type-small-weight: 400; --type-small-leading: 140%; --type-small-tracking: 0em;
+    --type-code-size: 0.875rem;  --type-code-weight: 500;  --type-code-leading: 120%;  --type-code-tracking: -0.01em;
+
+    /* rounded */
+    --rounded-none: 0px;
+    --rounded-md: 8px;
+    --rounded-pill: 999px;
+
+    /* spacing — --nui-N rem grid */
+    --nui-1: 0.25rem;
+    --nui-2: 0.5rem;
+    --nui-3: 0.75rem;
+    --nui-4: 1rem;
+    --nui-6: 1.5rem;
+    --nui-8: 2rem;
+    --nui-12: 3rem;
+    --nui-16: 4rem;
+    --nui-24: 6rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    font-weight: var(--type-body-weight);
+    line-height: var(--type-body-leading);
+    color: var(--color-content);
+    background: var(--color-surface);
+  }
+
+  .page { max-width: 52em; margin: 0 auto; padding: var(--nui-16) var(--nui-6); }
+  section { margin-bottom: var(--nui-16); }
+  p.lede { max-width: 45em; margin-bottom: var(--nui-6); }
+
+  .section-title {
+    font-size: var(--type-h2-size); font-weight: var(--type-h2-weight);
+    line-height: var(--type-h2-leading); letter-spacing: var(--type-h2-tracking);
+    margin-bottom: var(--nui-6); padding-top: var(--nui-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .label {
+    font-size: var(--type-h6-size); font-weight: var(--type-h6-weight);
+    line-height: var(--type-h6-leading); letter-spacing: var(--type-h6-tracking);
+    text-transform: uppercase; color: var(--color-ui);
+  }
+  .label-strong {
+    font-size: var(--type-h5-size); font-weight: var(--type-h5-weight);
+    line-height: var(--type-h5-leading); letter-spacing: var(--type-h5-tracking);
+    text-transform: uppercase; color: var(--color-content);
+  }
+  .note { color: var(--color-ui); font-size: var(--type-small-size); }
+  code { font-family: var(--font-mono); font-size: var(--type-code-size); font-weight: var(--type-code-weight); letter-spacing: var(--type-code-tracking); }
+
+  /* ---- header ---- */
+  header { margin-bottom: var(--nui-16); }
+  header .display {
+    font-size: var(--type-display-size); font-weight: var(--type-display-weight);
+    line-height: var(--type-display-leading); letter-spacing: var(--type-display-tracking);
+    margin-bottom: var(--nui-4);
+  }
+  header p { max-width: 45em; margin-bottom: var(--nui-2); }
+  .theme-toggle {
+    font-family: var(--font-sans); font-size: var(--type-small-size);
+    color: var(--color-ui); background: none; border: none; padding: 0;
+    cursor: pointer; margin-top: var(--nui-4);
+  }
+  .theme-toggle:hover { color: var(--color-content); }
+
+  /* ---- colors ---- */
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--nui-4); }
+  .swatch { border: 1px solid var(--color-border); }
+  .swatch-color { height: 72px; display: flex; align-items: flex-end; padding: var(--nui-2); font-size: var(--type-small-size); }
+  .swatch-meta { padding: var(--nui-2); border-top: 1px solid var(--color-border); }
+  .swatch-meta code { color: var(--color-ui); font-weight: 400; }
+
+  /* ---- typography ---- */
+  .type-row { padding: var(--nui-6) 0; border-bottom: 1px solid var(--color-border); }
+  .type-row .label { margin-bottom: var(--nui-2); display: block; }
+  .spec-body    { font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); letter-spacing: var(--type-body-tracking); max-width: 45em; }
+  .spec-h1      { font-size: var(--type-h1-size); font-weight: var(--type-h1-weight); line-height: var(--type-h1-leading); letter-spacing: var(--type-h1-tracking); }
+  .spec-h2      { font-size: var(--type-h2-size); font-weight: var(--type-h2-weight); line-height: var(--type-h2-leading); letter-spacing: var(--type-h2-tracking); }
+  .spec-h3      { font-size: var(--type-h3-size); font-weight: var(--type-h3-weight); line-height: var(--type-h3-leading); letter-spacing: var(--type-h3-tracking); }
+  .spec-h4      { font-size: var(--type-h4-size); font-weight: var(--type-h4-weight); line-height: var(--type-h4-leading); letter-spacing: var(--type-h4-tracking); text-transform: uppercase; }
+  .spec-h5      { font-size: var(--type-h5-size); font-weight: var(--type-h5-weight); line-height: var(--type-h5-leading); letter-spacing: var(--type-h5-tracking); text-transform: uppercase; }
+  .spec-h6      { font-size: var(--type-h6-size); font-weight: var(--type-h6-weight); line-height: var(--type-h6-leading); letter-spacing: var(--type-h6-tracking); text-transform: uppercase; }
+  .spec-display { font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); letter-spacing: var(--type-display-tracking); }
+  .spec-small   { font-size: var(--type-small-size); font-weight: var(--type-small-weight); line-height: var(--type-small-leading); letter-spacing: var(--type-small-tracking); }
+  .spec-code    { font-family: var(--font-mono); font-size: var(--type-code-size); font-weight: var(--type-code-weight); line-height: var(--type-code-leading); letter-spacing: var(--type-code-tracking); }
+
+  /* ---- spacing ---- */
+  .space-row { display: flex; align-items: center; gap: var(--nui-4); margin-bottom: var(--nui-2); }
+  .space-row .label { width: 96px; }
+  .space-bar { background: var(--color-content); height: 10px; }
+  .space-row .note { width: 72px; }
+
+  /* ---- radius ---- */
+  .radius-grid { display: flex; gap: var(--nui-6); flex-wrap: wrap; align-items: center; }
+  .radius-box {
+    width: 140px; height: 72px; border: 1px solid var(--color-border);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--nui-1);
+  }
+
+  /* ---- elevation / borders ---- */
+  .border-grid { display: flex; gap: var(--nui-8); flex-wrap: wrap; }
+  .border-demo { width: 200px; }
+  .border-demo .label { display: block; margin-bottom: var(--nui-2); }
+
+  .reveal-demo { border: 1px solid var(--color-border); padding: var(--nui-4); max-width: 420px; margin-top: var(--nui-6); }
+  .reveal-demo .chrome { opacity: 0; transition: opacity 1800ms ease; pointer-events: none; display: flex; gap: var(--nui-4); justify-content: flex-end; }
+  .reveal-demo:hover .chrome { opacity: 1; pointer-events: auto; }
+  @media (prefers-reduced-motion: reduce) { .reveal-demo .chrome { transition: none; } }
+
+  /* ---- components ---- */
+  .component-block { margin-bottom: var(--nui-8); }
+  .component-block > .label { display: block; margin-bottom: var(--nui-4); }
+  .component-row { display: flex; gap: var(--nui-6); align-items: baseline; flex-wrap: wrap; }
+  .state-note { display: block; margin-top: var(--nui-1); }
+
+  .ghost-btn {
+    font-family: var(--font-sans); font-size: var(--type-small-size); font-weight: var(--type-small-weight);
+    color: var(--color-ui); background: none; border: none; padding: 0; cursor: pointer;
+  }
+  .ghost-btn:hover, .ghost-btn.is-hover { color: var(--color-content); }
+
+  .add-btn {
+    font-family: var(--font-sans); font-size: var(--type-body-size);
+    color: var(--color-ui); background: none; border: none; padding: 0; cursor: pointer; line-height: 1;
+  }
+  .add-btn:hover { color: var(--color-ui); }
+
+  .text-input {
+    font-family: var(--font-sans); font-size: var(--type-small-size);
+    color: var(--color-content); background: none;
+    border: none; border-bottom: 1px solid var(--color-border);
+    border-radius: var(--rounded-none); padding: 4px 0; outline: none; width: 12rem;
+  }
+  .text-input::placeholder { color: var(--color-ui); }
+  .search-field { width: var(--nui-24); }
+
+  .tag {
+    display: inline-block; font-size: var(--type-small-size); color: var(--color-content);
+    border: 1px solid var(--color-border); border-radius: var(--rounded-pill);
+    padding: 2px 10px; background: none;
+  }
+  .inline-code {
+    font-family: var(--font-mono); font-size: var(--type-code-size); font-weight: var(--type-code-weight);
+    letter-spacing: var(--type-code-tracking); color: var(--color-content);
+    border: 1px solid var(--color-border); border-radius: var(--rounded-pill);
+    padding: 1px 8px; position: relative; top: -1px;
+  }
+
+  .view-header-demo { border: 1px solid var(--color-border); padding: var(--nui-4); display: flex; justify-content: space-between; align-items: baseline; max-width: 560px; }
+  .view-header-demo .controls { display: flex; gap: var(--nui-4); align-items: baseline; }
+
+  table.spec-table { border-collapse: collapse; width: 100%; max-width: 480px; }
+  table.spec-table th {
+    text-align: left; font-size: var(--type-h6-size); font-weight: var(--type-h6-weight);
+    letter-spacing: var(--type-h6-tracking); text-transform: uppercase; color: var(--color-ui);
+    padding: 8px 16px 8px 0; border-bottom: 1px solid var(--color-border);
+  }
+  table.spec-table td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--color-border); font-size: var(--type-small-size); }
+
+  .divider-demo { max-width: 420px; }
+  .divider-demo hr { border: none; height: 1px; background: var(--color-border); margin: var(--nui-4) 0; }
+
+  .timeline-demo { position: relative; border: 1px solid var(--color-border); padding: var(--nui-8) var(--nui-6); max-width: 560px; overflow: hidden; }
+  .timeline-grid-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-border); opacity: 0.5; }
+  .timeline-today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--color-accent); }
+  .timeline-item { position: relative; margin-bottom: var(--nui-6); }
+  .timeline-item .bar-title {
+    font-size: var(--type-h6-size); font-weight: var(--type-h6-weight);
+    letter-spacing: var(--type-h6-tracking); text-transform: uppercase; margin-bottom: 3px;
+  }
+  .timeline-bar { position: relative; background: var(--color-content); height: 2px; }
+  .timeline-bar::before, .timeline-bar::after { content: ""; position: absolute; top: -3px; width: 2px; height: 8px; background: inherit; }
+  .timeline-bar::before { left: 0; } .timeline-bar::after { right: 0; }
+  .timeline-bar.selected { background: var(--color-accent); }
+  .timeline-item.selected .bar-title { color: var(--color-accent); }
+
+  .day-grid { display: flex; gap: var(--nui-2); }
+  .day-cell {
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    font-size: var(--type-h6-size); letter-spacing: 0; color: var(--color-ui); cursor: default;
+  }
+  .day-cell.today { border-radius: var(--rounded-pill); border: 1px solid var(--color-accent); color: var(--color-content); }
+  .day-cell.done { border-radius: var(--rounded-pill); background: var(--color-content); color: var(--color-surface); }
+
+  /* ---- do's and don'ts ---- */
+  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nui-8); }
+  .dd-col .label-strong, .dd-col .label { display: block; margin-bottom: var(--nui-4); }
+  .dd-col ul { list-style: none; }
+  .dd-col li { padding-left: var(--nui-6); position: relative; margin-bottom: var(--nui-4); font-size: var(--type-small-size); }
+  .dd-col li::before { position: absolute; left: 0; }
+  .dd-do li::before { content: "✓"; color: var(--color-content); }
+  .dd-dont li::before { content: "✗"; color: var(--color-ui); }
+  @media (max-width: 640px) { .dd-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="display">NUI Design System</div>
+    <p>A quiet, editorial design language — flat surfaces, two-tier text, ghost chrome, hairline structure, and a rem-based type ladder with even typographic color.</p>
+    <p class="note">This file is the human-readable mirror of <code>docs/design.md</code>. Same tokens, rendered live — the <code>.md</code> is the source of truth.</p>
+    <button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'">Toggle light / dark</button>
+  </header>
+
+  <!-- ============ COLORS ============ -->
+  <section>
+    <h2 class="section-title">Colors</h2>
+    <p class="lede">Exactly four semantic tokens plus a host-provided accent. Toggle the theme above to see the dark values — only the values change; surfaces stay flat. There is no status palette, and state never relies on color alone.</p>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--color-surface); color: var(--color-content);">content on surface</div>
+        <div class="swatch-meta"><div class="label">surface</div><code>#FDFDFD · dark #000000</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--color-content); color: var(--color-surface);">surface on content</div>
+        <div class="swatch-meta"><div class="label">content</div><code>#000000 · dark #AAAAAA</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--color-ui); color: var(--color-surface);">chrome tier</div>
+        <div class="swatch-meta"><div class="label">ui</div><code>#AAAAAA · dark #444455</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--color-surface); color: var(--color-content); border-bottom: 2px solid var(--color-border);">hairlines only</div>
+        <div class="swatch-meta"><div class="label">border</div><code>#AAAAAA · dark #444455</code></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--color-accent); color: #FDFDFD;">selection · today</div>
+        <div class="swatch-meta"><div class="label">accent</div><code>#C05C2E — host-provided</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section>
+    <h2 class="section-title">Typography</h2>
+    <p class="lede">Rem ladder on the host's native sans stack, governed by even typographic color: as size grows, weight compensates by getting lighter. h6 alone drops lighter still, to the color of rules. h4–h6 are uppercase and tracked.</p>
+
+    <div class="type-row"><span class="label">display — 2rem · 100% · 220 · 0 — inline/view title</span><div class="spec-display">NUI v0.1</div></div>
+    <div class="type-row"><span class="label">h1 — 2rem · 110% · 200 · 0</span><div class="spec-h1">The largest headline</div></div>
+    <div class="type-row"><span class="label">h2 — 1.66rem · 110% · 250 · 0.01em</span><div class="spec-h2">The second largest headline</div></div>
+    <div class="type-row"><span class="label">h3 — 1.33rem · 115% · 300 · 0.005em</span><div class="spec-h3">The third headline level</div></div>
+    <div class="type-row"><span class="label">h4 — 1rem · leading = body · 400 · 0.05em · caps</span><div class="spec-h4">The fourth heading level</div></div>
+    <div class="type-row"><span class="label">h5 — 0.66rem · 120% · 550 · 0.15em · caps — bold h6</span><div class="spec-h5">The fifth heading level</div></div>
+    <div class="type-row"><span class="label">h6 — 0.66rem · 120% · 350 · 0.15em · caps — label · table header · kicker</span><div class="spec-h6">The sixth heading level</div></div>
+    <div class="type-row"><span class="label">body — 1rem · 140% · 400 · 0 — the rem base</span><div class="spec-body">Sample paragraph in body type. Body is the rem base for the ladder, set in a readable column for long focused sessions.</div></div>
+    <div class="type-row"><span class="label">small — 0.875rem · 140% · 400 · 0 — UI chrome size</span><div class="spec-small">Toolbar labels, inputs, and metadata use the small UI size.</div></div>
+    <div class="type-row"><span class="label">code — 0.875rem · 120% · 500 · −0.01em</span><div class="spec-code">--nui-body: 1rem; --nui-leading-body: 140%;</div></div>
+    <p class="note" style="margin-top: var(--nui-4);">Blockquote ledes are the one departure: a bookish serif sized to the prose column (cqw, not rem), no left rule or indent.</p>
+  </section>
+
+  <!-- ============ SPACING ============ -->
+  <section>
+    <h2 class="section-title">Spacing</h2>
+    <p class="lede">Tailwind-aligned <code>--nui-N</code> rem grid (N × 0.25rem); 8px base unit. Step 4 (1rem) is the block rhythm; step 24 sizes fixed-width chrome like the search field.</p>
+    <div class="space-row"><span class="label">nui-1</span><div class="space-bar" style="width: var(--nui-1);"></div><span class="note">0.25rem</span></div>
+    <div class="space-row"><span class="label">nui-2</span><div class="space-bar" style="width: var(--nui-2);"></div><span class="note">0.5rem</span></div>
+    <div class="space-row"><span class="label">nui-3</span><div class="space-bar" style="width: var(--nui-3);"></div><span class="note">0.75rem</span></div>
+    <div class="space-row"><span class="label">nui-4</span><div class="space-bar" style="width: var(--nui-4);"></div><span class="note">1rem</span></div>
+    <div class="space-row"><span class="label">nui-6</span><div class="space-bar" style="width: var(--nui-6);"></div><span class="note">1.5rem</span></div>
+    <div class="space-row"><span class="label">nui-8</span><div class="space-bar" style="width: var(--nui-8);"></div><span class="note">2rem</span></div>
+    <div class="space-row"><span class="label">nui-12</span><div class="space-bar" style="width: var(--nui-12);"></div><span class="note">3rem</span></div>
+    <div class="space-row"><span class="label">nui-16</span><div class="space-bar" style="width: var(--nui-16);"></div><span class="note">4rem</span></div>
+    <div class="space-row"><span class="label">nui-24</span><div class="space-bar" style="width: var(--nui-24);"></div><span class="note">6rem</span></div>
+  </section>
+
+  <!-- ============ RADIUS ============ -->
+  <section>
+    <h2 class="section-title">Radius</h2>
+    <p class="lede">Square by default. Pill is the signature chip shape (tags, inline code) — outline only, never filled. 8px exists for the rare contained block. Nothing in between.</p>
+    <div class="radius-grid">
+      <div class="radius-box" style="border-radius: var(--rounded-none);"><span class="label">none</span><span class="note">0px — the default</span></div>
+      <div class="radius-box" style="border-radius: var(--rounded-md);"><span class="label">md</span><span class="note">8px — rare blocks</span></div>
+      <div class="radius-box" style="border-radius: var(--rounded-pill); width: 180px; height: 40px; flex-direction: row; gap: var(--nui-2);"><span class="label">pill</span><span class="note">chips</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ELEVATION & DEPTH ============ -->
+  <section>
+    <h2 class="section-title">Elevation &amp; Depth</h2>
+    <p class="lede">There is no elevation — shadow frames are explicitly not used. Separation comes from three border treatments, and depth of attention from progressive disclosure.</p>
+    <div class="border-grid">
+      <div class="border-demo">
+        <span class="label">Hairline</span>
+        <div style="border-right: 1px solid var(--color-border); border-left: 1px solid var(--color-border); padding: var(--nui-2) var(--nui-4);" class="note">table columns, grid lines</div>
+      </div>
+      <div class="border-demo">
+        <span class="label">Bottom rule only</span>
+        <div style="border-bottom: 1px solid var(--color-border); padding: var(--nui-2) 0;" class="note">input underlines</div>
+      </div>
+      <div class="border-demo">
+        <span class="label">Pill outline</span>
+        <span class="tag">tags · inline code</span>
+      </div>
+    </div>
+    <div class="reveal-demo">
+      <div class="chrome"><button class="ghost-btn">Today</button><button class="ghost-btn">3W</button><span class="add-btn">+</span></div>
+      <p class="note">Progressive disclosure — hover this embed region and hold: chrome fades in over ~1800ms ease, pointer-events off while hidden.</p>
+    </div>
+  </section>
+
+  <!-- ============ COMPONENTS ============ -->
+  <section>
+    <h2 class="section-title">Components</h2>
+
+    <div class="component-block">
+      <span class="label">ghost-button — no fill, border, or shadow in any state</span>
+      <div class="component-row">
+        <span><button class="ghost-btn">Today</button><span class="note state-note">default — ui</span></span>
+        <span><button class="ghost-btn is-hover">Today</button><span class="note state-note">hover — content</span></span>
+      </div>
+    </div>
+
+    <div class="component-block">
+      <span class="label">add-button — body scale, pinned to ui even on hover</span>
+      <div class="component-row">
+        <span><span class="add-btn">+</span><span class="note state-note">default and hover — ui</span></span>
+      </div>
+    </div>
+
+    <div class="component-block">
+      <span class="label">text-input · search-field — bottom rule only, no box chrome</span>
+      <div class="component-row">
+        <span><input class="text-input" placeholder="Untitled"><span class="note state-note">text-input</span></span>
+        <span><input class="text-input search-field" value="finance"> <button class="ghost-btn">×</button><span class="note state-note">search-field — 6rem, × when non-empty</span></span>
+      </div>
+    </div>
+
+    <div class="component-block">
+      <span class="label">tag · inline-code — pill outline, transparent fill</span>
+      <div class="component-row">
+        <span class="tag">Reading</span>
+        <span class="tag">Training</span>
+        <span>Values sync to <span class="inline-code">theme.css</span> section 1b.</span>
+      </div>
+    </div>
+
+    <div class="component-block">
+      <span class="label">view-header — title left, controls right, one baseline, uniform gap, + last</span>
+      <div class="view-header-demo">
+        <span class="spec-display" style="font-size: 1.33rem;">Timeline</span>
+        <span class="controls">
+          <input class="text-input search-field" placeholder="Filter">
+          <button class="ghost-btn">18.07–07.08</button>
+          <button class="ghost-btn">3W</button>
+          <button class="ghost-btn">Today</button>
+          <button class="ghost-btn">XL</button>
+          <span class="add-btn">+</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="component-block">
+      <span class="label">table — h6 tracked-caps header, hairline rules, no outer frame</span>
+      <table class="spec-table">
+        <thead><tr><th>Element</th><th>Size</th><th>Leading</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>h1</td><td>2rem</td><td>110%</td><td>200</td></tr>
+          <tr><td>h2</td><td>1.66rem</td><td>110%</td><td>250</td></tr>
+          <tr><td>body</td><td>1rem</td><td>140%</td><td>400</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="component-block">
+      <span class="label">divider — rule · grid line · axis tick</span>
+      <div class="divider-demo"><hr></div>
+    </div>
+
+    <div class="component-block">
+      <span class="label">timeline — content bars, accent for selection and today; drag-to-edit, pan and zoom</span>
+      <div class="timeline-demo">
+        <div class="timeline-grid-line" style="left: 25%;"></div>
+        <div class="timeline-grid-line" style="left: 50%;"></div>
+        <div class="timeline-grid-line" style="left: 75%;"></div>
+        <div class="timeline-today" style="left: 58%;"></div>
+        <div class="timeline-item" style="margin-left: 6%; width: 30%;">
+          <div class="bar-title">NUI Finance</div>
+          <div class="timeline-bar"></div>
+        </div>
+        <div class="timeline-item selected" style="margin-left: 40%; width: 34%; margin-bottom: 0;">
+          <div class="bar-title">Advanced Timeline</div>
+          <div class="timeline-bar selected"></div>
+        </div>
+      </div>
+      <span class="note state-note">Bar titles are h6. Dates and ranges are edited by scrubbing labels and dragging bars — never a modal.</span>
+    </div>
+
+    <div class="component-block">
+      <span class="label">tracker day cells — today ring, done fill (the only fill, and it is data, not chrome)</span>
+      <div class="day-grid">
+        <div class="day-cell">21</div>
+        <div class="day-cell done">22</div>
+        <div class="day-cell done">23</div>
+        <div class="day-cell">24</div>
+        <div class="day-cell today">25</div>
+        <div class="day-cell">26</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DO'S AND DON'TS ============ -->
+  <section>
+    <h2 class="section-title">Do's and Don'ts</h2>
+    <div class="dd-grid">
+      <div class="dd-col dd-do">
+        <span class="label">Do</span>
+        <ul>
+          <li>Keep typographic color even: every increase in font size comes with a decrease in weight; h6 alone drops lighter to match hairline rules.</li>
+          <li>Keep two tiers of text: content color for readable copy, ui color for chrome at rest — hover may promote chrome to content.</li>
+          <li>Keep controls ghost: state changes are color-only (ui → content), and the add-button stays pinned to ui even on hover.</li>
+          <li>Spend accent only on selection, today markers, and interactive emphasis; let the host's accent setting define its value.</li>
+          <li>Separate with hairlines — column rules, bottom rules, pill outlines — and space on the 0.25rem grid with 1rem as the block rhythm.</li>
+          <li>Hide embed chrome until the pointer enters the region, then fade it in slowly (~1800ms); keep all other motion instant.</li>
+        </ul>
+      </div>
+      <div class="dd-col dd-dont">
+        <span class="label">Don't</span>
+        <ul>
+          <li>Don't put fills, borders, or shadows on buttons, toolbar labels, or embed chrome — there is no filled button in NUI.</li>
+          <li>Don't frame panels or add elevation shadows; flat surfaces only, in both light and dark.</li>
+          <li>Don't add status colors or let color alone carry state — use position, weight, or outline.</li>
+          <li>Don't set large headings in medium or bold weights, and don't skip the uppercase tracking on h4–h6.</li>
+          <li>Don't open a modal for a value edit — scrub, drag, or edit inline instead.</li>
+          <li>Don't animate decoratively: no bounce, no scale, no easing on scrubbed values, and honor reduced-motion.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
